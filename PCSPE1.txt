@@ -1,0 +1,467 @@
+ClrHome
+Sci:Fix 3
+FnOff
+PlotsOff
+AxesOff
+GridOff
+LabelOff
+Lbl M
+ClrHome
+Menu("PHYSIQUE-CHIMIE 1ERE","QTE DE MATIERE",A,"AVANCEMENT",B,"BEER-LAMBERT",C,"ENERGIE",D,"LENTILLE MINCE",E,"ONDES",F,"QUITTER",Q)
+Lbl A
+Menu("QTE DE MATIERE","n=m/M (masse)",A1,"n=C*V (solution)",A2,"n=V/Vm (gaz)",A3,"DILUTION",A4,"RETOUR",M)
+Lbl A1
+"n = m / M"→Str4
+"m"→Str5
+"g"→Str8
+"n"→Str6
+"mol"→Str9
+"M"→Str7
+"g/mol"→Str0
+1→R
+Goto P
+Lbl A2
+"n = C * V"→Str4
+"n"→Str5
+"mol"→Str8
+"C"→Str6
+"mol/L"→Str9
+"V"→Str7
+"L"→Str0
+1→R
+Goto P
+Lbl A3
+"n = V / Vm"→Str4
+"V"→Str5
+"L"→Str8
+"n"→Str6
+"mol"→Str9
+"Vm"→Str7
+"L/mol"→Str0
+1→R
+Goto P
+Lbl A4
+Repeat U=1
+ClrHome
+Disp "Ci*Vi = Cf*Vf","0 = INCONNUE","V en meme unite"
+Input "Ci (mol/L)=",C
+Input "Vi=",V
+Input "Cf (mol/L)=",D
+Input "Vf=",W
+(C=0)+(V=0)+(D=0)+(W=0)→U
+If U≠1:Then:Disp "UNE SEULE VALEUR = 0":Pause :End
+End
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"DILUTION")
+TextColor(12)
+If C=0
+Then
+D*W/V→C
+Text(28,2,"Ci = Cf*Vf / Vi")
+End
+If V=0
+Then
+D*W/C→V
+Text(28,2,"Vi = Cf*Vf / Ci")
+End
+If D=0
+Then
+C*V/W→D
+Text(28,2,"Cf = Ci*Vi / Vf")
+End
+If W=0
+Then
+C*V/D→W
+Text(28,2,"Vf = Ci*Vi / Cf")
+End
+TextColor(11)
+Text(46,2,"Ci = ",C,"   Vi = ",V)
+Text(60,2,"Cf = ",D,"   Vf = ",W)
+TextColor(12)
+Text(78,2,"Facteur F = Ci/Cf = ",C/D)
+Text(92,2,"Verif  Vf/Vi = ",W/V)
+If D>C
+Then
+TextColor(13)
+Text(110,2,"ATTENTION Cf > Ci")
+Text(124,2,"ce n est pas une dilution")
+End
+1→R
+Goto Z
+Lbl B
+ClrHome
+Disp "aA + bB -> cC + dD","b=0 si un seul reactif","c ou d = 0 si absent"
+Input "a=",A
+Input "n0(A) mol=",E
+Input "b=",B
+0→F
+If B≠0
+Input "n0(B) mol=",F
+Input "c=",C
+Input "d=",D
+E/A→G
+G→X
+1→L
+0→H
+If B≠0
+Then
+F/B→H
+If H<G
+Then
+H→X
+2→L
+End
+If abs(H-G)≤max(G,H)/10^9
+3→L
+End
+E-A*X→S
+F-B*X→T
+If L≠2:0→S
+If L≥2:0→T
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"AVANCEMENT")
+TextColor(12)
+Text(24,2,"Si A limitant  n0(A)/a = ",G)
+If B≠0
+Text(38,2,"Si B limitant  n0(B)/b = ",H)
+TextColor(11)
+Text(54,2,"xmax = ",X," mol")
+If L=1:Text(68,2,"Reactif limitant = A")
+If L=2:Text(68,2,"Reactif limitant = B")
+If L=3:Text(68,2,"Melange stoechiometrique")
+TextColor(12)
+Text(86,2,"ETAT FINAL (mol)")
+Text(100,2,"n(A) = ",S,"  n(B) = ",T)
+Text(114,2,"n(C) = ",C*X,"  n(D) = ",D*X)
+Text(130,2,"reactif  n0 - coef*xmax")
+0→R
+Goto Z
+Lbl C
+Menu("BEER-LAMBERT","A=k*C (1 inconnue)",C1,"ETALONNAGE",C2,"RETOUR",M)
+Lbl C1
+"A = k * C"→Str4
+"A"→Str5
+"sans unite"→Str8
+"k"→Str6
+"L/mol"→Str9
+"C"→Str7
+"mol/L"→Str0
+3→R
+Goto P
+Lbl C2
+ClrHome
+Disp "ETALONNAGE  A = k*C","droite passant par O"
+Input "NB ETALONS=",N
+int(N)→N
+If N<1:1→N
+0→S
+0→T
+0→H
+For(I,1,N)
+Disp "ETALON",I
+Input "C (mol/L)=",C
+Input "A=",A
+S+C*A→S
+T+C²→T
+max(H,A)→H
+End
+S/T→K
+Input "A INCONNUE=",A
+A/K→C
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"BEER-LAMBERT")
+TextColor(12)
+Text(24,2,"k = somme(C*A) / somme(C^2)")
+Text(38,2,"k = ",K," L/mol")
+Text(56,2,"C = A / k = ",A," / ",K)
+TextColor(11)
+Text(72,2,"C = ",C," mol/L")
+If A>H
+Then
+TextColor(13)
+Text(90,2,"ATTENTION A > A max etalons")
+Text(104,2,"extrapolation  diluer et refaire")
+End
+3→R
+Goto Z
+Lbl D
+Menu("ENERGIE","Ec, Epp, Em",D1,"CONSERVATION Em",D2,"TRAVAIL W(F)",D3,"THEOREME Ec",D4,"RETOUR",M)
+Lbl D1
+ClrHome
+Disp "Ec = 1/2*m*v^2","Epp = m*g*z   g = 9.81"
+Input "m (kg)=",M
+Input "v (m/s)=",V
+Input "z (m)=",Z
+.5*M*V²→E
+9.81*M*Z→P
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"ENERGIE MECA")
+TextColor(12)
+Text(24,2,"Ec = 1/2*m*v^2")
+Text(38,2,"   = 0.5*",M,"*",V,"^2")
+Text(52,2,"Epp = m*g*z = ",M,"*9.81*",Z)
+TextColor(11)
+Text(70,2,"Ec  = ",E," J")
+Text(84,2,"Epp = ",P," J")
+Text(98,2,"Em = Ec+Epp = ",E+P," J")
+4→R
+Goto Z
+Lbl D2
+ClrHome
+Disp "SANS FROTTEMENTS","Em(1) = Em(2)"
+Input "v1 (m/s)=",V
+Input "z1 (m)=",Y
+Input "z2 (m)=",Z
+V²+2*9.81*(Y-Z)→W
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"CONSERVATION Em")
+TextColor(12)
+Text(24,2,"1/2mv1^2+mgz1 = 1/2mv2^2+mgz2")
+Text(38,2,"v2^2 = v1^2 + 2g(z1-z2)")
+Text(52,2,"v2^2 = ",W)
+If W<0
+Then
+TextColor(13)
+Text(70,2,"v2^2 < 0  z2 JAMAIS ATTEINT")
+Text(84,2,"z max = z1+v1^2/(2g) = ",Y+V²/19.62)
+Else
+TextColor(11)
+Text(70,2,"v2 = ",√(W)," m/s")
+Text(84,2,"soit ",3.6√(W)," km/h")
+End
+4→R
+Goto Z
+Lbl D3
+ClrHome
+Disp "W = F*AB*cos(alpha)","alpha en degres"
+Input "F (N)=",F
+Input "AB (m)=",L
+Input "alpha (deg)=",A
+F*L*cos(Aπ/180)→W
+If abs(W)<abs(F*L)/10^10:0→W
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"TRAVAIL")
+TextColor(12)
+Text(24,2,"W = F*AB*cos(alpha)")
+Text(38,2,"  = ",F,"*",L,"*cos(",A,")")
+TextColor(11)
+Text(56,2,"W = ",W," J")
+TextColor(12)
+If W>0:Text(74,2,"Travail MOTEUR (W>0)")
+If W<0:Text(74,2,"Travail RESISTANT (W<0)")
+If W=0:Text(74,2,"Travail NUL (force perp.)")
+4→R
+Goto Z
+Lbl D4
+ClrHome
+Disp "Ec(B)-Ec(A) = somme W","W total des forces"
+Input "m (kg)=",M
+Input "vA (m/s)=",V
+Input "somme W (J)=",W
+.5*M*V²→E
+E+W→K
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"THEOREME Ec")
+TextColor(12)
+Text(24,2,"Ec(A) = 1/2*m*vA^2 = ",E," J")
+Text(38,2,"Ec(B) = Ec(A)+W = ",K," J")
+If K<0
+Then
+TextColor(13)
+Text(56,2,"Ec(B) < 0  IMPOSSIBLE")
+Text(70,2,"arret avant B")
+Else
+TextColor(12)
+Text(56,2,"vB = racine(2*Ec(B)/m)")
+TextColor(11)
+Text(70,2,"vB = ",√(2K/M)," m/s")
+End
+4→R
+Goto Z
+Lbl E
+Repeat U=1
+ClrHome
+Disp "1/OA'-1/OA = 1/f'","ALGEBRIQUES, MEME UNITE","0 = INCONNUE"
+Input "OA=",P
+Input "OA'=",Q
+Input "f'=",F
+(P=0)+(Q=0)+(F=0)→U
+If U≠1:Then:Disp "UNE SEULE VALEUR = 0":Pause :End
+End
+Input "AB (0=ignorer)=",H
+0→W
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,"LENTILLE MINCE")
+TextColor(12)
+If Q=0
+Then
+1/F+1/P→S
+Text(24,2,"1/OA' = 1/f' + 1/OA")
+If S=0
+Then
+1→W
+Else
+1/S→Q
+End
+End
+If P=0
+Then
+1/Q-1/F→S
+Text(24,2,"1/OA = 1/OA' - 1/f'")
+If S=0
+Then
+2→W
+Else
+1/S→P
+End
+End
+If F=0
+Then
+1/Q-1/P→S
+Text(24,2,"1/f' = 1/OA' - 1/OA")
+If S=0
+Then
+3→W
+Else
+1/S→F
+End
+End
+TextColor(13)
+If W=1:Text(40,2,"Objet en F  image a l infini")
+If W=2:Text(40,2,"Objet a l infini  image en F'")
+If W=3:Text(40,2,"OA = OA'  donnees incoherentes")
+If W=0
+Then
+Q/P→G
+TextColor(11)
+Text(40,2,"OA = ",P,"   OA' = ",Q)
+Text(54,2,"f' = ",F)
+TextColor(12)
+Text(70,2,"gamma = OA'/OA = ",G)
+"VIRTUELLE"→Str1
+If Q>0:"REELLE"→Str1
+"DROITE"→Str2
+If G<0:"RENVERSEE"→Str2
+"REDUITE"→Str3
+If abs(G)>1:"AGRANDIE"→Str3
+Text(84,2,"Image "+Str1+", "+Str2)
+Text(98,2,"et "+Str3)
+If H≠0:Text(112,2,"A'B' = gamma*AB = ",G*H)
+If F<0:Text(126,2,"f' < 0  lentille DIVERGENTE")
+End
+0→R
+Goto Z
+Lbl F
+Menu("ONDES","v = d / dt",F1,"lambda = v*T",F2,"v = lambda*f",F3,"RETOUR",M)
+Lbl F1
+"v = d / dt"→Str4
+"d"→Str5
+"m"→Str8
+"v"→Str6
+"m/s"→Str9
+"dt"→Str7
+"s"→Str0
+6→R
+Goto P
+Lbl F2
+"lambda = v * T"→Str4
+"lambda"→Str5
+"m"→Str8
+"v"→Str6
+"m/s"→Str9
+"T"→Str7
+"s"→Str0
+6→R
+Goto P
+Lbl F3
+"v = lambda * f"→Str4
+"v"→Str5
+"m/s"→Str8
+"lambda"→Str6
+"m"→Str9
+"f"→Str7
+"Hz"→Str0
+6→R
+Goto P
+Lbl P
+Repeat U≤1
+ClrHome
+Disp Str4,"0 = INCONNUE","AUCUN 0 = VERIFICATION"
+Disp Str5+" ("+Str8+") ="
+Input X
+Disp Str6+" ("+Str9+") ="
+Input Y
+Disp Str7+" ("+Str0+") ="
+Input Z
+(X=0)+(Y=0)+(Z=0)→U
+If U≥2:Then:Disp "UNE SEULE VALEUR = 0":Pause :End
+End
+ClrDraw
+TextColor(10)
+Text(⁻1,0,2,Str4)
+TextColor(12)
+If U=0
+Then
+Y*Z→W
+abs(X-W)/abs(W)→E
+Text(28,2,"VERIFICATION")
+Text(42,2,Str5+" attendu = "+Str6+"*"+Str7+" = ",W)
+Text(56,2,Str5+" saisi = ",X)
+If E≤.01
+Then
+TextColor(14)
+Text(74,2,"COHERENT (ecart < 1 pourcent)")
+Else
+TextColor(13)
+Text(74,2,"INCOHERENT  ecart relatif = ",E)
+If abs(abs(log(abs(X/W)))-3)<.01:Text(88,2,"facteur 1000  erreur d unite ?")
+End
+End
+If X=0
+Then
+Y*Z→X
+Text(28,2,Str5+" = "+Str6+" * "+Str7)
+Text(42,2,Str5+" = ",Y," * ",Z)
+TextColor(11)
+Text(60,2,Str5+" = ",X," "+Str8)
+End
+If Y=0
+Then
+X/Z→Y
+Text(28,2,Str6+" = "+Str5+" / "+Str7)
+Text(42,2,Str6+" = ",X," / ",Z)
+TextColor(11)
+Text(60,2,Str6+" = ",Y," "+Str9)
+End
+If Z=0
+Then
+X/Y→Z
+Text(28,2,Str7+" = "+Str5+" / "+Str6)
+Text(42,2,Str7+" = ",X," / ",Y)
+TextColor(11)
+Text(60,2,Str7+" = ",Z," "+Str0)
+End
+Goto Z
+Lbl Z
+TextColor(23)
+Text(150,200,"[ENTER]")
+Pause
+If R=1:Goto A
+If R=3:Goto C
+If R=4:Goto D
+If R=6:Goto F
+Goto M
+Lbl Q
+Normal
+Float
+AxesOn
+ClrHome
+Disp "A BIENTOT"
